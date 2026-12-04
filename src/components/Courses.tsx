@@ -15,7 +15,7 @@ const Courses: React.FC<CoursesProps> = ({
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="font-luxury-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl text-white mb-6 sm:mb-8 leading-tight px-2">
-            Dive Courses Available
+            Available dive courses
           </h2>
           <p className="font-luxury-body text-base sm:text-lg md:text-xl lg:text-2xl text-gray-200 max-w-4xl mx-auto leading-relaxed font-light px-2">
             Enhance your diving skills with our professional PADI courses. From beginner to professional level, we offer comprehensive training to take your diving to the next level.
