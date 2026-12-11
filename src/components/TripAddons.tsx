@@ -4,10 +4,10 @@ import { supabase } from '../lib/supabase';
 import { diveCourses as courseData } from "../data/coursesData.tsx";
 
 const cruiseDates: { id: string; dateRange: string; price: number; isSpecial?: boolean }[] = [
-  { id: 'march-10-17-2027', dateRange: 'March 10–17, 2027', price: 1550, isSpecial: true },
   { id: 'december-13-23', dateRange: 'December 13-23', price: 2650 },
   { id: 'january-10-17', dateRange: 'January 10-17', price: 1860 },
   { id: 'february-7-17', dateRange: 'February 7-17', price: 2650 },
+  { id: 'march-10-17-2027', dateRange: 'March 10–17, 2027', price: 1550, isSpecial: true },
 ];
 
 
@@ -45,6 +45,7 @@ const TripAddons: React.FC<TripAddonsProps> = ({ onDataChange }) => {
   const [selectedDate, setSelectedDate] = useState('');
   const [bookedDatesCount, setBookedDatesCount] = useState<Record<string, number>>({});
   const [showDateDropdown, setShowDateDropdown] = useState(false);
+  const [showOfferDetails, setShowOfferDetails] = useState(false);
   const [numberOfDays, setNumberOfDays] = useState(7);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -630,6 +631,7 @@ const TripAddons: React.FC<TripAddonsProps> = ({ onDataChange }) => {
 
   const handleDateSelect = (date: string) => {
     setSelectedDate(date);
+    setShowOfferDetails(false);
     setTimeout(() => {
       const bookBtn = document.getElementById('book-now-btn');
       if (bookBtn) {
@@ -780,6 +782,7 @@ const TripAddons: React.FC<TripAddonsProps> = ({ onDataChange }) => {
         setCurrentPersonIndex(0);
         setSelectedDate('');
         setShowDateDropdown(false);
+        setShowOfferDetails(false);
         
         // Reset people data
         const initialPerson: PersonData = {
@@ -917,12 +920,96 @@ const TripAddons: React.FC<TripAddonsProps> = ({ onDataChange }) => {
                     )}
                     
                     {selectedDate && (
-                      <div className={`mb-3 p-3 rounded-lg border ${selectedDate === 'March 10–17, 2027' ? 'bg-amber-400/10 border-amber-300/50' : 'bg-slate-600/20 border-slate-500/30'}`}>
-                        <p className="text-gray-200 font-luxury-body text-sm">
-                          Selected Date: <span className="font-semibold">{selectedDate}</span>
-                        </p>
+                      <div className="mb-3 space-y-3">
+                        <div className={`p-3 rounded-lg border ${selectedDate === 'March 10–17, 2027' ? 'bg-amber-400/10 border-amber-300/50' : 'bg-slate-600/20 border-slate-500/30'}`}>
+                          <p className="text-gray-200 font-luxury-body text-sm">
+                            Selected Date: <span className="font-semibold">{selectedDate}</span>
+                          </p>
+                          {selectedDate === 'March 10–17, 2027' && (
+                            <p className="text-amber-300 font-luxury-accent font-semibold mt-1">Limited-time offer: $1,550 USD per person</p>
+                          )}
+                        </div>
+
                         {selectedDate === 'March 10–17, 2027' && (
-                          <p className="text-amber-300 font-luxury-accent font-semibold mt-1">Limited-time offer: $1,550 USD per person</p>
+                          <div className="rounded-lg border border-amber-300/40 bg-slate-700/50 overflow-hidden">
+                            <button
+                              type="button"
+                              onClick={() => setShowOfferDetails(!showOfferDetails)}
+                              aria-expanded={showOfferDetails}
+                              className="w-full flex items-center justify-between px-4 py-3 text-left text-amber-200 hover:bg-slate-600/50 transition-colors duration-200"
+                            >
+                              <span className="font-luxury-accent font-bold tracking-wide">View limited-time offer details</span>
+                              {showOfferDetails ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+                            </button>
+
+                            {showOfferDetails && (
+                              <div className="border-t border-amber-300/20 p-4 sm:p-5 space-y-6">
+                                <div>
+                                  <h4 className="font-luxury-heading text-xl font-semibold text-white mb-3">Maldives Liveaboard Diving Adventure</h4>
+                                  <p className="text-gray-200 leading-relaxed">
+                                    Ready for an unforgettable diving adventure in the Maldives? Join us aboard Moonima for an incredible week exploring crystal-clear waters, colorful coral reefs, spectacular channels, and some of the Indian Ocean's most amazing marine life!
+                                  </p>
+                                </div>
+
+                                <div>
+                                  <h4 className="font-luxury-heading text-xl font-semibold text-white mb-3">Trip Highlights</h4>
+                                  <div className="space-y-3 text-gray-200">
+                                    <p><strong className="text-cyan-300">Manta Night Dive:</strong> Experience a magical night dive with majestic manta rays gliding through the water in search of food.</p>
+                                    <p><strong className="text-cyan-300">Whale Shark Expedition:</strong> Spend one full day searching for magnificent whale sharks in areas known for encounters with these gentle giants.</p>
+                                    <p><strong className="text-cyan-300">Exciting Shark Encounters:</strong> Explore famous Maldivian reefs and channels in search of grey reef sharks, whitetip reef sharks, and other incredible marine life.</p>
+                                    <p><strong className="text-cyan-300">World-Class Diving:</strong> Discover vibrant coral gardens, tropical fish, turtles, eagle rays, and the extraordinary biodiversity of the Maldives.</p>
+                                    <p><strong className="text-cyan-300">Beach BBQ Experience:</strong> Enjoy a special BBQ on one of the beautiful beaches of the Maldives, surrounded by tropical scenery and island vibes.</p>
+                                  </div>
+                                </div>
+
+                                <div>
+                                  <h4 className="font-luxury-heading text-xl font-semibold text-white mb-3">What's Included?</h4>
+                                  <ul className="space-y-2 text-gray-200">
+                                    <li className="flex items-start"><CheckCircle className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-green-400" />7 nights accommodation aboard Moonima</li>
+                                    <li className="flex items-start"><CheckCircle className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-green-400" />All meals on board: breakfast, lunch, and dinner</li>
+                                    <li className="flex items-start"><CheckCircle className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-green-400" />Drinking water, tea, and coffee</li>
+                                    <li className="flex items-start"><CheckCircle className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-green-400" />Approximately 15–17 dives during the trip</li>
+                                    <li className="flex items-start"><CheckCircle className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-green-400" />1 night dive with manta rays</li>
+                                    <li className="flex items-start"><CheckCircle className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-green-400" />1 full day dedicated to searching for whale sharks</li>
+                                    <li className="flex items-start"><CheckCircle className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-green-400" />Professional dive guides</li>
+                                    <li className="flex items-start"><CheckCircle className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-green-400" />Airport pickup and drop-off in Malé</li>
+                                    <li className="flex items-start"><CheckCircle className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-green-400" />Beach BBQ experience</li>
+                                    <li className="flex items-start"><CheckCircle className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-green-400" />Exploration of some of the Maldives' best dive sites</li>
+                                  </ul>
+                                </div>
+
+                                <div>
+                                  <h4 className="font-luxury-heading text-xl font-semibold text-white mb-3">What's Not Included?</h4>
+                                  <ul className="space-y-2 text-gray-200">
+                                    <li className="flex items-start"><X className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-red-400" />Green Tax: $12 USD per person, per day ($84 USD for 7 days)</li>
+                                    <li className="flex items-start"><X className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-red-400" />Diving equipment rental: $210 USD per person for the full 7-day trip</li>
+                                    <li className="flex items-start"><X className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-red-400" />International flights</li>
+                                    <li className="flex items-start"><X className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-red-400" />Travel and diving insurance</li>
+                                    <li className="flex items-start"><X className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-red-400" />Alcoholic beverages</li>
+                                    <li className="flex items-start"><X className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-red-400" />Crew tips</li>
+                                    <li className="flex items-start"><X className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-red-400" />Personal expenses and optional activities</li>
+                                  </ul>
+                                </div>
+
+                                <div className="bg-slate-800/70 p-4 rounded-lg border border-slate-600/30">
+                                  <h4 className="font-luxury-heading text-xl font-semibold text-white mb-3">Your Trip at a Glance</h4>
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-200">
+                                    <p><strong className="text-cyan-300">Dates:</strong> March 10–17, 2027</p>
+                                    <p><strong className="text-cyan-300">Boat:</strong> Moonima</p>
+                                    <p><strong className="text-cyan-300">Duration:</strong> 7 nights / 8 days</p>
+                                    <p><strong className="text-cyan-300">Diving:</strong> Approximately 15–17 dives</p>
+                                    <p className="sm:col-span-2"><strong className="text-cyan-300">Special price:</strong> $1,550 USD per person</p>
+                                  </div>
+                                </div>
+
+                                <div className="rounded-lg bg-amber-300/10 border border-amber-300/30 p-4 text-center">
+                                  <p className="font-luxury-heading text-xl font-semibold text-amber-200 mb-2">Limited-time offer — don't miss out!</p>
+                                  <p className="text-gray-200">Join us for an incredible week of diving, ocean adventures, and unforgettable encounters in the Maldives.</p>
+                                  <p className="font-luxury-accent text-amber-200 font-semibold mt-3">Send us a DM today to check availability and reserve your spot.</p>
+                                </div>
+                              </div>
+                            )}
+                          </div>
                         )}
                       </div>
                     )}
@@ -1627,6 +1714,23 @@ const TripAddons: React.FC<TripAddonsProps> = ({ onDataChange }) => {
               </div>
               <div className="p-6 overflow-y-auto max-h-[calc(90vh-100px)]" onScroll={handleDetailsScroll}>
                 <div className="space-y-6">
+                  <div className="space-y-4">
+                    <h4 className="font-luxury-heading text-xl font-semibold text-white flex items-center">
+                      <Ship className="w-5 h-5 mr-2 text-cyan-400" />
+                      Trip Overview
+                    </h4>
+                    <p className="text-gray-200 leading-relaxed">
+                      Join us aboard Moonima for a 7-night, 8-day diving adventure through the Maldives, with crystal-clear waters, vibrant reefs, spectacular channels, and unforgettable marine life.
+                    </p>
+                    <div className="bg-slate-700/50 p-4 rounded-lg border border-slate-600/30 text-gray-200 space-y-2">
+                      <p><strong className="text-cyan-300">Dates:</strong> March 10–17, 2027</p>
+                      <p><strong className="text-cyan-300">Boat:</strong> Moonima</p>
+                      <p><strong className="text-cyan-300">Duration:</strong> 7 nights / 8 days</p>
+                      <p><strong className="text-cyan-300">Diving:</strong> Approximately 15–17 dives</p>
+                    </div>
+                  </div>
+
+                  <div className="hidden">
                   <div className="rounded-xl border border-amber-300/40 bg-gradient-to-br from-amber-300/10 via-slate-700/50 to-slate-800/70 p-5 sm:p-6 text-center shadow-lg">
                     <p className="font-luxury-accent text-amber-300 text-sm uppercase tracking-[0.2em] mb-3">Limited-time offer</p>
                     <h4 className="font-luxury-display text-2xl sm:text-3xl text-white leading-tight mb-4">Maldives Liveaboard Diving Adventure</h4>
@@ -1740,15 +1844,9 @@ const TripAddons: React.FC<TripAddonsProps> = ({ onDataChange }) => {
                     <p className="text-gray-200">Join us for an incredible week of diving, ocean adventures, and unforgettable encounters in the Maldives.</p>
                     <p className="font-luxury-accent text-cyan-300 font-semibold mt-3">Send us a DM today to check availability and reserve your spot.</p>
                   </div>
+                  </div>
 
                   <div className="hidden" aria-hidden="true">
-                    <div className="text-center mb-6">
-                      <img
-                        src="/mald itienary computer.jpg"
-                        alt="8 Days Maldives Cruise Itinerary"
-                        className="w-full rounded-lg shadow-lg"
-                      />
-                    </div>
 
                   {/* 1. Trip Overview */}
                   <div className="space-y-4">
