@@ -7,24 +7,25 @@
 
 ## Brand personality & voice
 
-- User supplies emoji-rich, energetic promotional copy (🌊🔥 etc.); keep provided copy verbatim where slotted.
+- User supplies emoji-rich, energetic promotional copy (🌊🔥🦈 etc.); keep supplied copy verbatim where placed.
 - Liveaboard adventure positioning: “MALDIVE DREAMERS – JUST DIVE WITH US”.
 
 ## Visual design & UX direction
 
 - Vite + React (JSX), Tailwind CSS, lucide-react icons; no extra UI/icon packages (per `.bolt/prompt`).
-- Gray section background; planned video area: horizontally scrolling row of 3 rounded video preview cards, smooth scrolling, click-to-activate playback; enlarged header text should match the floating “Book your adventure” heading style.
+- Booking layout must be wide on desktop (not phone-width) and comfortably padded on mobile — text must not feel pressed tight.
+- Section headings float above their gray background cards (video section heading now floats separately, matching the “Book your adventure” floating heading style), not inside the gray block.
 - Yellow offer highlight styling is liked and retained on the March date option.
-- Booking UX pattern: cruise details stay clean with only core trip info; detailed offer content lives in a date-specific expandable dropdown (offer details: highlights, inclusions/exclusions, trip overview, DM CTA). No “trip at a glance” block or offer badges.
+- Full promotional offer copy lives inside the Cruise Details window (highlights, included/excluded lists, DM CTA). The date dropdown stays minimal: date + yellow limited-time offer price only. No “trip at a glance” block or offer badges.
 
 ## Decisions, constraints & rationale
 
-- Active offer: Moonima liveaboard, March 10–17, 2027, 7 nights/8 days, ~15–17 dives, $1,550 USD/person; includes manta night dive, whale shark day, beach BBQ, meals, guides, airport transfer; excludes Green Tax ($12/day), gear rental ($210), flights, insurance, alcohol, tips.
-- March offer placed at the bottom of the date list (date order); older/past date options (e.g. December 3–13) removed.
+- Active offer: Moonima liveaboard, March 10–17, 2027, 7 nights/8 days, ~15–17 dives, $1,550 USD/person; includes manta night dive, whale shark day, beach BBQ, meals, guides, airport transfer; excludes Green Tax ($12/day, $84 total), gear rental ($210), flights, insurance, alcohol, crew tips, personal expenses.
+- User explicitly reverted the earlier simplification: the supplied long offer text was removed from the date dropdown and restored into Cruise Details; date area reduced to date + price only.
+- March offer placed at the bottom of the date list (date order); past date options (e.g. December 3–13) removed.
 - Old Maldives map image fully removed; promotional image used in booking step 1.
 - Previous cruise info text preserved but hidden, not deleted.
 - Video scroll/cards deferred until user supplies YouTube links — no placeholders.
-- CTA text in the date area was changed/removed as part of the dropdown restructure.
 - Surgical heading/text edits; verify build passes after content edits. Global instructions live in `.bolt/prompt` (not restated here).
 
 ## Open questions & assumptions
