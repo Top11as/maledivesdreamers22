@@ -27,6 +27,7 @@
 - Old Maldives map image fully removed; promotional image used in booking step 1.
 - Previous cruise info text preserved but hidden, not deleted.
 - Video scroll/cards deferred until user supplies YouTube links — no placeholders.
+- Storage architecture decided: Supabase Storage for gallery/boat/upload images (public links stored in Supabase tables), Supabase remains the sole database for tables and forms; Bolt file storage avoided to keep permissions/uploads/links on one connected database. Static design assets (logo, fixed backgrounds) stay in the project folder. Not yet implemented — user must re-request in build mode.
 - Surgical edits only; verify build passes after content edits. Project has no `typecheck` script — build is the verification step. Global instructions live in `.bolt/prompt` (not restated here).
 
 ## Open questions & assumptions
