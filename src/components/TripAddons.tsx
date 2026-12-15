@@ -4,7 +4,6 @@ import { supabase } from '../lib/supabase';
 import { diveCourses as courseData } from "../data/coursesData.tsx";
 
 const cruiseDates: { id: string; dateRange: string; price: number; isSpecial?: boolean }[] = [
-  { id: 'december-13-23', dateRange: 'December 13-23', price: 2650 },
   { id: 'january-10-17', dateRange: 'January 10-17', price: 1860 },
   { id: 'february-7-17', dateRange: 'February 7-17', price: 2650 },
   { id: 'march-10-17-2027', dateRange: 'March 10–17, 2027', price: 1550, isSpecial: true },
@@ -1631,22 +1630,6 @@ const TripAddons: React.FC<TripAddonsProps> = ({ onDataChange }) => {
               </div>
               <div className="p-4 sm:p-6 overflow-y-auto max-h-[calc(90vh-100px)]" onScroll={handleDetailsScroll}>
                 <div className="space-y-6">
-                  <div className="space-y-4">
-                    <h4 className="font-luxury-heading text-xl font-semibold text-white flex items-center">
-                      <Ship className="w-5 h-5 mr-2 text-cyan-400" />
-                      Trip Overview
-                    </h4>
-                    <p className="text-gray-200 leading-relaxed">
-                      Join us aboard Moonima for a 7-night, 8-day diving adventure through the Maldives, with crystal-clear waters, vibrant reefs, spectacular channels, and unforgettable marine life.
-                    </p>
-                    <div className="bg-slate-700/50 p-4 rounded-lg border border-slate-600/30 text-gray-200 space-y-2">
-                      <p><strong className="text-cyan-300">Dates:</strong> March 10–17, 2027</p>
-                      <p><strong className="text-cyan-300">Boat:</strong> Moonima</p>
-                      <p><strong className="text-cyan-300">Duration:</strong> 7 nights / 8 days</p>
-                      <p><strong className="text-cyan-300">Diving:</strong> Approximately 15–17 dives</p>
-                    </div>
-                  </div>
-
                   <div className="space-y-6">
                   <div className="hidden rounded-xl border border-amber-300/40 bg-gradient-to-br from-amber-300/10 via-slate-700/50 to-slate-800/70 p-5 sm:p-6 text-center shadow-lg">
                     <p className="font-luxury-accent text-amber-300 text-sm uppercase tracking-[0.2em] mb-3">Limited-time offer</p>
