@@ -45,7 +45,7 @@ const SeaLife = () => {
     },
     {
       name: "Spinner Sharks",
-      image: "/spinner-shark.jpg",
+      image: "/spinner-shark1.jpg",
       description: "Known for their spectacular spinning leaps out of the water, spinner sharks are agile hunters that create breathtaking displays above the surface."
     }
   ];

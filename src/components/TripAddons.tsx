@@ -818,7 +818,7 @@ const TripAddons: React.FC<TripAddonsProps> = ({ onDataChange }) => {
         {/* Video Preview */}
         <div className="mb-8">
           <h3 className="font-luxury-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight text-center drop-shadow-2xl">
-            🌊🇲🇻 Maldives Liveaboard Diving Adventure 🇲🇻🌊
+            Maldives Liveaboard Diving Adventure
           </h3>
           <div className="bg-slate-800/60 backdrop-blur-sm p-4 sm:p-8 rounded-xl border border-slate-600/30">
             <p className="font-luxury-body text-gray-200 text-center text-base sm:text-lg max-w-2xl mx-auto mb-6">

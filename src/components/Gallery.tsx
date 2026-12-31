@@ -36,7 +36,7 @@ const Gallery = () => {
       alt: 'Tiger shark in the deep'
     },
     {
-      src: '/spinner-shark.jpg',
+      src: '/spinner-shark1.jpg',
       alt: 'Spinner shark in action'
     }
   ];
