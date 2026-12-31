@@ -12,8 +12,12 @@ const Gallery = () => {
       alt: 'Diving boat in crystal clear waters'
     },
     {
-      src: '/boat-indoor.jpg',
-      alt: 'Comfortable boat interior'
+      src: '/WhatsApp_Image_2026-12-14_at_20.51.15.jpeg',
+      alt: 'Comfortable boat cabin interior'
+    },
+    {
+      src: '/WhatsApp_Image_2026-12-14_at_20.51.16.jpeg',
+      alt: 'Boat cabin interior'
     },
     {
       src: '/whale-shark.jpg',
