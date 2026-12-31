@@ -188,6 +188,7 @@ const Gallery = () => {
                 src={images[modalImageIndex].src}
                 alt={images[modalImageIndex].alt}
                 className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+                style={{ transform: 'scale(1.08) translateY(-3%)' }}
               />
 
               {/* Navigation buttons */}
